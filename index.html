@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MA probate flashcards</title>
-<meta name="claude:search" content="A flashcard deck for studying the Massachusetts Uniform Probate Code: intestate shares, the order of heirs, the spouse's elective share, will rules, adoption, deadlines, small estates and estate tax. Tap a card to flip it, move through the deck, filter by topic, shuffle, and mark cards as known or to review. Clean study-card look with a blue header strip.">
+<title>Probate flashcards: Model UPC and MA</title>
+<meta name="claude:search" content="A flashcard deck for studying the Uniform Probate Code, led by the national model code with Massachusetts differences on every card: intestate shares, order of heirs, the elective share and augmented estate, will formalities, adoption, deadlines, allowances and estate tax. Tap a card to flip it, filter by topic, show only cards where Massachusetts differs, shuffle, and mark cards known or to review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5368,#9aa3bb);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#263050);--blue:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--ok:light-dark(#0b7a4b,#4fd39a);--warn:light-dark(#b4500a,#ffb067)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5368,#9aa3bb);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#263050);--blue:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--ok:light-dark(#0b7a4b,#4fd39a);--warn:light-dark(#b4500a,#ffb067);--ma:light-dark(#fff4dc,#2a2312);--maline:light-dark(#e8b84a,#8a6a1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -27,8 +27,8 @@ header h1{font-size:clamp(28px,5vw,40px)}
 header p{margin:6px 0 0;opacity:.85;font-size:15px}
 </style>
 <header><div class="wrap">
-  <h1>MA probate flashcards</h1>
-  <p>Massachusetts Uniform Probate Code (c. 190B) and the c. 191 §15 elective share</p>
+  <h1>Probate flashcards</h1>
+  <p>The model Uniform Probate Code first, with the Massachusetts version on every card</p>
 </div></header>
 
 <style>
@@ -43,6 +43,7 @@ header p{margin:6px 0 0;opacity:.85;font-size:15px}
   <select id="topic"></select>
   <select id="mode" aria-label="Which cards">
     <option value="all">All cards</option>
+    <option value="diff">Only where MA differs</option>
     <option value="review">Review pile only</option>
   </select>
   <button id="shuffle" type="button">Shuffle</button>
@@ -56,17 +57,23 @@ main{padding:24px 0 40px}
 .meta .tag{color:var(--acc);font-weight:600}
 .track{height:6px;background:var(--zone);border-radius:3px;overflow:hidden;margin-bottom:16px}
 .track i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
-.card{perspective:1400px;min-height:min(62vh,440px);display:grid;cursor:pointer}
+.card{perspective:1400px;min-height:min(66vh,480px);display:grid;cursor:pointer}
 .inner{position:relative;transition:transform .45s;transform-style:preserve-3d;display:grid}
 .card.flip .inner{transform:rotateY(180deg)}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--bg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--bg)}
 .front{border-top:6px solid var(--acc)}
 .back{transform:rotateY(180deg);background:var(--zone);border-top:6px solid var(--ok)}
 .q{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:600}
-.a{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:700;color:var(--ok)}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:0}
+.a{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(20px,3.6vw,28px);line-height:1.2;font-weight:700;color:var(--ok);margin:0}
+.mabox{background:var(--ma);border:1px solid var(--maline);border-radius:12px;padding:10px 14px}
+.mabox.same{background:var(--bg);border-color:var(--line)}
+.mabox p{margin:0}
+.mabox .lbl{color:inherit}
 .hook{display:inline-block;align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-.why{color:var(--mute);margin:0}
+.why{color:var(--mute);margin:0;font-size:15px}
 .tap{font-size:13px;color:var(--mute);margin-top:auto}
+.flag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ma);border:1px solid var(--maline);align-self:flex-start}
 .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
 .nav .again{border-color:var(--warn);color:var(--warn)}
 .nav .got{border-color:var(--ok);color:var(--ok)}
@@ -78,11 +85,17 @@ main{padding:24px 0 40px}
   <div class="track"><i id="prog"></i></div>
   <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, press to flip">
     <div class="inner">
-      <div class="face front"><div class="q" id="q"></div><div class="tap">Tap or press Space to flip</div></div>
-      <div class="face back"><div class="a" id="a"></div><span class="hook" id="hook"></span><p class="why" id="why"></p></div>
+      <div class="face front"><span class="flag" id="flag" hidden>MA differs</span><div class="q" id="q"></div><div class="tap">Tap or press Space to flip</div></div>
+      <div class="face back">
+        <p class="lbl">Model UPC</p>
+        <p class="a" id="a"></p>
+        <div class="mabox" id="mabox"><p class="lbl">Massachusetts</p><p id="ma"></p></div>
+        <span class="hook" id="hook"></span>
+        <p class="why" id="why"></p>
+      </div>
     </div>
   </div>
-  <div class="empty" id="empty" hidden>No cards in your review pile. Nice work.</div>
+  <div class="empty" id="empty" hidden>No cards here. Try another topic or filter.</div>
   <div class="nav">
     <button id="prev" type="button">← Previous</button>
     <button id="again" class="again" type="button">Review again</button>
@@ -94,37 +107,41 @@ main{padding:24px 0 40px}
 <style>
 footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
 </style>
-<footer><div class="wrap">Study aid, not legal advice. Figures as of December 2026; check the current statute before relying on them.</div></footer>
+<footer><div class="wrap">Study aid, not legal advice. Model UPC figures are the uniform act's; each adopting state sets its own. Massachusetts figures as of December 2026.</div></footer>
 
 <script>
 {
 // Edit this list to add, change or remove cards. id must stay unique and stable.
+// ma: the Massachusetts rule. Leave it "" when MA follows the model.
 const CARDS=[
- {id:"spouse-all",topic:"Intestacy",q:"No will. Spouse + kids who are all shared, and the spouse has no other kids. Spouse gets?",a:"Everything",hook:"All / 200-¾ / 100-½",why:"All one family means all to the spouse (§2-102)."},
- {id:"spouse-parent",topic:"Intestacy",q:"No will, no kids, but a parent of the decedent is alive. Spouse gets?",a:"First $200,000 + ¾ of the rest",hook:"All / 200-¾ / 100-½",why:"The parent takes the remaining ¼."},
- {id:"spouse-step",topic:"Intestacy",q:"No will. Stepkids anywhere in the picture (either spouse has kids the other doesn't). Spouse gets?",a:"First $100,000 + ½ of the rest",hook:"All / 200-¾ / 100-½",why:"Protects the decedent's own kids from being cut out."},
- {id:"heir-order",topic:"Intestacy",q:"No spouse. In what order do heirs take?",a:"Kids → parents → siblings → grandparents' side → the Commonwealth",hook:"Down, Up, Out, Way up, State",why:"Descendants take by representation."},
- {id:"120h",topic:"Intestacy",q:"How long must an heir outlive the decedent?",a:"120 hours (5 days)",hook:"Survive 5 days",why:"Otherwise treated as having died first (§2-104)."},
- {id:"marry-after",topic:"Intestacy",q:"Spouse married the testator after the will was signed. What do they get?",a:"At least an intestate share",hook:"Late marriage still counts",why:"Unless the will shows it was made with the marriage in mind (§2-301)."},
- {id:"waive-deadline",topic:"Elective share",q:"Deadline for a spouse to waive the will?",a:"6 months after the will is probated",hook:"7 – 30 – 6 – 1 – 3",why:"Extendable only during a will contest, if asked within the 6 months (c. 191 §15)."},
- {id:"waive-share",topic:"Elective share",q:"Spouse waives the will and there are kids. Share?",a:"⅓, but only $25,000 outright; the rest is a life interest",hook:"A third, 25K cash, the rest for life",why:"Why waiving is often worth less than it looks."},
- {id:"waive-reach",topic:"Elective share",q:"What assets does a MA will waiver reach?",a:"Probate estate + revocable trust assets",hook:"Probate + revocable trust",why:"Sullivan v. Burkin (1984). No UPC augmented estate in MA."},
- {id:"will-valid",topic:"Wills",q:"What makes a will valid in MA?",a:"Writing, signed, 2 witnesses, testator 18+",hook:"2 – 18 – Write",why:"No holographic (unwitnessed handwritten) wills (§2-502)."},
- {id:"self-prove",topic:"Wills",q:"What does a self-proving affidavit do?",a:"Lets the will be probated without tracking down witnesses",hook:"Notarize once, skip the hunt",why:"§2-504."},
- {id:"divorce",topic:"Wills",q:"Effect of divorce on a will?",a:"Revokes gifts and fiduciary roles for the ex and the ex's relatives",hook:"Divorce wipes out the ex",why:"Also hits revocable trusts and many beneficiary designations (§2-804)."},
- {id:"omitted-kid",topic:"Wills",q:"Child born or adopted after the will is signed?",a:"Gets an intestate-style share unless the omission was intentional",hook:"New kid, new share",why:"§2-302."},
- {id:"adopt-rule",topic:"Adoption",q:"General inheritance rule for an adopted child?",a:"Inherits from the adoptive family, not the birth family",hook:"Swap families, unless it's family",why:"§2-114(b)."},
- {id:"adopt-step",topic:"Adoption",q:"A stepparent adopts the child. Can they still inherit from both birth parents?",a:"Yes",hook:"Swap families, unless it's family",why:"Stepparent adoption keeps both birth-parent lines."},
- {id:"adopt-relative",topic:"Adoption",q:"A grandparent adopts the child. Birth-family inheritance?",a:"Kept",hook:"Swap families, unless it's family",why:"Adoption by a blood relative doesn't cut it off (§2-114(c))."},
- {id:"adopt-adult",topic:"Adoption",q:"An adult adoptee under someone else's will saying \"my grandchildren\"?",a:"Doesn't count; only adopted as a minor",hook:"Adult adoption = adopter's gifts only",why:"§2-705."},
- {id:"probate-7",topic:"Deadlines",q:"Earliest date to file informal probate?",a:"7 days after death",hook:"7 – 30 – 6 – 1 – 3",why:"Handled by a magistrate; no hearing."},
- {id:"creditors",topic:"Deadlines",q:"When are creditor claims cut off?",a:"1 year after death",hook:"7 – 30 – 6 – 1 – 3",why:"§3-803."},
- {id:"safe-dist",topic:"Deadlines",q:"When can the PR distribute without personal liability?",a:"After 6 months, if no creditor has given notice of a claim",hook:"7 – 30 – 6 – 1 – 3",why:"Creditor claims still run to 1 year."},
- {id:"three-years",topic:"Deadlines",q:"Last day to open probate or appoint a PR?",a:"3 years after death",hook:"7 – 30 – 6 – 1 – 3",why:"§3-108. Afterward only late-and-limited formal: confirm title and pay administration costs."},
- {id:"small-estate",topic:"Small estates",q:"Voluntary administration limits?",a:"$25,000 or less of personal property, file 30+ days after death; one car doesn't count",hook:"25K, 30 days, car's free",why:"§3-1201. $115 filing fee."},
- {id:"exempt",topic:"Small estates",q:"Exempt-property allowance for spouse or kids?",a:"$10,000",hook:"10K for the family",why:"Comes ahead of most creditors."},
- {id:"estate-tax",topic:"Estate tax",q:"MA estate tax exemption?",a:"$2 million, not indexed for inflation, not portable",hook:"2 million, flat, not shared",why:"Deaths on or after Jan 1, 2023; only the amount over $2M is taxed."},
- {id:"nonprobate",topic:"Estate tax",q:"Do beneficiary accounts and joint property go through probate?",a:"No, they pass outside the will and intestacy",hook:"Named beneficiary = no probate",why:"But they still count toward the MA estate tax."}
+ {id:"spouse-all",topic:"Intestacy",q:"No will. No descendants and no parents survive, or every descendant is shared and the spouse has no others. Spouse gets?",a:"The entire intestate estate",ma:"",hook:"All / 300-¾ / 225-½ / 150-½",why:"UPC §2-102(1)."},
+ {id:"spouse-parent",topic:"Intestacy",q:"No will, no descendants, but a parent of the decedent survives. Spouse gets?",a:"First $300,000 + ¾ of the rest",ma:"First $200,000 + ¾ of the rest",hook:"All / 300-¾ / 225-½ / 150-½",why:"The parent takes the remaining ¼."},
+ {id:"spouse-own-kids",topic:"Intestacy",q:"No will. All the decedent's descendants are shared, but the spouse has descendants from another relationship. Spouse gets?",a:"First $225,000 + ½ of the rest",ma:"First $100,000 + ½ of the rest",hook:"All / 300-¾ / 225-½ / 150-½",why:"The spouse's estate may later go to their other kids, so the decedent's kids get a share now."},
+ {id:"spouse-step",topic:"Intestacy",q:"No will. The decedent has descendants who aren't the spouse's. Spouse gets?",a:"First $150,000 + ½ of the rest",ma:"First $100,000 + ½ of the rest",hook:"All / 300-¾ / 225-½ / 150-½",why:"Lowest tier, because the decedent's own kids are most at risk of being cut out."},
+ {id:"heir-order",topic:"Intestacy",q:"No spouse. In what order do heirs take?",a:"Descendants → parents → parents' descendants → grandparents' side → deceased spouse's descendants → state",ma:"Same core order; after grandparents MA goes to more remote kindred, then the Commonwealth",hook:"Down, Up, Out, Way up, State",why:"Descendants take by representation."},
+ {id:"120h",topic:"Intestacy",q:"How long must an heir outlive the decedent?",a:"120 hours (5 days)",ma:"",hook:"Survive 5 days",why:"Otherwise treated as having died first (§2-104)."},
+ {id:"es-amount",topic:"Elective share",q:"How big is the spouse's elective share?",a:"50% of the marital-property portion of the augmented estate",ma:"No UPC elective share. The spouse waives the will under c. 191 §15: ⅓ if there are kids, with only $25,000 outright and the rest as a life interest",hook:"Model: half the marital part. MA: a third, 25K, rest for life",why:"UPC §2-202."},
+ {id:"es-portion",topic:"Elective share",q:"How is the marital-property portion figured?",a:"A percentage set by marriage length: 3% under 1 year, rising to 100% at 15+ years",ma:"Not used. Marriage length doesn't matter",hook:"3% to 100% over 15 years",why:"UPC §2-203. A 1-year marriage gets very little; a 15-year one gets half of everything."},
+ {id:"es-augmented",topic:"Elective share",q:"What's in the augmented estate?",a:"Probate estate + nonprobate transfers to others + nonprobate transfers to the spouse + the spouse's own property",ma:"Probate estate + revocable trust assets only (Sullivan v. Burkin, 1984)",hook:"Model counts everything",why:"Stops a spouse being cut out through trusts, joint accounts or beneficiary designations."},
+ {id:"es-floor",topic:"Elective share",q:"Is there a minimum elective share?",a:"Yes: a supplemental amount brings the spouse up to $75,000",ma:"No floor. Only the first $25,000 comes outright",hook:"75K floor",why:"UPC §2-202(b)."},
+ {id:"es-deadline",topic:"Elective share",q:"Deadline to claim the elective share?",a:"9 months after death or 6 months after the will is probated, whichever is later",ma:"6 months after the will is probated",hook:"Model 9/6, MA 6",why:"UPC §2-211; MA c. 191 §15."},
+ {id:"will-formal",topic:"Wills",q:"How must a will be executed?",a:"In writing, signed, and either 2 witnesses or a notary's acknowledgment",ma:"In writing, signed, 2 witnesses. No notary option",hook:"Model: 2 witnesses or a notary. MA: 2 witnesses",why:"UPC §2-502(a)."},
+ {id:"holographic",topic:"Wills",q:"Is a handwritten, unwitnessed will valid?",a:"Yes, if the signature and material parts are in the testator's handwriting",ma:"No. MA left out the holographic provision",hook:"Holographic: model yes, MA no",why:"UPC §2-502(b)."},
+ {id:"harmless",topic:"Wills",q:"What is the harmless-error rule?",a:"A court can save a defectively executed will on clear and convincing evidence that the decedent meant it as their will",ma:"Not adopted (§2-503 is reserved). MA enforces the formalities strictly",hook:"Harmless error: model yes, MA no",why:"UPC §2-503."},
+ {id:"self-prove",topic:"Wills",q:"What does a self-proving affidavit do?",a:"Lets the will be probated without tracking down the witnesses",ma:"",hook:"Notarize once, skip the hunt",why:"§2-504."},
+ {id:"divorce",topic:"Wills",q:"Effect of divorce on a will?",a:"Revokes gifts and fiduciary roles for the ex and the ex's relatives",ma:"",hook:"Divorce wipes out the ex",why:"Also reaches revocable trusts and many beneficiary designations (§2-804)."},
+ {id:"marry-after",topic:"Wills",q:"Spouse married the testator after the will was signed. What do they get?",a:"At least an intestate share, unless the will shows it was made with the marriage in mind",ma:"",hook:"Late marriage still counts",why:"§2-301."},
+ {id:"omitted-kid",topic:"Wills",q:"Child born or adopted after the will was signed?",a:"Gets a share unless the omission was intentional",ma:"",hook:"New kid, new share",why:"§2-302."},
+ {id:"adopt-rule",topic:"Adoption",q:"General inheritance rule for an adopted child?",a:"Inherits from the adoptive family, not the birth family",ma:"",hook:"Swap families, unless it's family",why:"The adoptee is the adoptive parents' child for inheritance."},
+ {id:"adopt-step",topic:"Adoption",q:"A stepparent adopts the child. Can they still inherit from both birth parents?",a:"Yes, the birth-parent lines are kept",ma:"",hook:"Swap families, unless it's family",why:"The point is to add a parent, not erase one."},
+ {id:"adopt-adult",topic:"Adoption",q:"An adult adoptee under someone else's will that gives to \"my grandchildren\"?",a:"Counts only if adopted as a minor or the adopter acted as a parent before age 18",ma:"Counts only if adopted as a minor",hook:"Adult adoption = adopter's own gifts only",why:"§2-705. Stops adult adoptions done just to get into a family trust."},
+ {id:"informal-wait",topic:"Procedure",q:"Earliest date to file informal probate?",a:"120 hours (5 days) after death",ma:"7 days after death",hook:"Model 5 days, MA 7",why:"Informal probate is handled by a registrar or magistrate, with no hearing."},
+ {id:"creditors",topic:"Procedure",q:"When are creditor claims cut off?",a:"4 months after notice to creditors is first published, and in any case 1 year after death",ma:"1 year after death",hook:"Model 4 mo / 1 yr. MA 1 yr",why:"§3-801, §3-803."},
+ {id:"three-years",topic:"Procedure",q:"Last day to open probate or appoint a PR?",a:"3 years after death",ma:"Same, with a late-and-limited exception: only to confirm title and pay expenses",hook:"3 years and done",why:"§3-108."},
+ {id:"small-estate",topic:"Procedure",q:"Small-estate shortcut?",a:"Collect by affidavit 30 days after death, for estates under the state's cap (the model uses $25,000)",ma:"Voluntary administration: $25,000 or less of personal property, 30+ days after death; one car isn't counted; $115 to file",hook:"25K, 30 days, car's free",why:"§3-1201."},
+ {id:"allowances",topic:"Allowances & tax",q:"What allowances does the family get ahead of creditors?",a:"Homestead $22,500 + exempt property $15,000 + a family allowance (up to $27,000 without a court order)",ma:"No homestead allowance; $10,000 exempt property; family allowance is discretionary",hook:"Model 22.5 / 15 / 27. MA 10",why:"§§2-402 to 2-405. Model figures are inflation-adjusted."},
+ {id:"estate-tax",topic:"Allowances & tax",q:"Is there a state estate tax?",a:"Not part of the UPC. Only federal estate tax applies unless the state adds its own",ma:"Yes: $2 million exemption, not indexed for inflation, not portable between spouses",hook:"2 million, flat, not shared",why:"MA rule applies to deaths on or after Jan 1, 2023; only the amount over $2M is taxed."},
+ {id:"nonprobate",topic:"Allowances & tax",q:"Do beneficiary accounts and jointly owned property go through probate?",a:"No, they pass outside the will and intestacy",ma:"",hook:"Named beneficiary = no probate",why:"They can still count for the elective share (model) and for MA estate tax."}
 ];
 
 const $=i=>document.getElementById(i);
@@ -136,6 +153,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const topics=["All",...new Set(CARDS.map(c=>c.topic))];
 $("topic").innerHTML=topics.map(t=>`<option>${t}</option>`).join("");
 if(!topics.includes(st.topic))st.topic="All";
+if(![...$("mode").options].some(o=>o.value===st.mode))st.mode="all";
 $("topic").value=st.topic;$("mode").value=st.mode;
 
 const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
@@ -145,7 +163,7 @@ function baseOrder(){
   return ids;
 }
 function deck(){
-  return baseOrder().map(id=>byId[id]).filter(c=>(st.topic==="All"||c.topic===st.topic)&&(st.mode==="all"||!st.known[c.id]));
+  return baseOrder().map(id=>byId[id]).filter(c=>(st.topic==="All"||c.topic===st.topic)&&(st.mode==="all"||(st.mode==="diff"&&c.ma)||(st.mode==="review"&&!st.known[c.id])));
 }
 function render(){
   const d=deck(),card=$("card");
@@ -154,13 +172,17 @@ function render(){
   $("stats").innerHTML=`<b>${known}</b> of ${total} known`;
   const none=!d.length;
   $("empty").hidden=!none;card.hidden=none;
-  if(none){$("count").textContent="";$("tag").textContent="";$("prog").style.width="100%";return}
+  if(none){$("count").textContent="";$("tag").textContent="";$("prog").style.width="100%";save();return}
   if(st.i>=d.length)st.i=0;if(st.i<0)st.i=d.length-1;
   const c=d[st.i];
   $("tag").textContent=c.topic+(st.known[c.id]?" · known":"");
   $("count").textContent=`${st.i+1} / ${d.length}`;
   $("prog").style.width=((st.i+1)/d.length*100)+"%";
-  $("q").textContent=c.q;$("a").textContent=c.a;$("hook").textContent=c.hook;$("why").textContent=c.why;
+  $("q").textContent=c.q;$("a").textContent=c.a;
+  $("ma").textContent=c.ma||"Same as the model";
+  $("mabox").classList.toggle("same",!c.ma);
+  $("flag").hidden=!c.ma;
+  $("hook").textContent=c.hook;$("why").textContent=c.why;
   save();
 }
 const cur=()=>deck()[st.i];
@@ -185,7 +207,7 @@ addEventListener("keydown",e=>{
   if(e.key===" "||e.key==="Enter"){if(e.target.tagName!=="BUTTON"){e.preventDefault();flip()}}
   else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
 });
-addEventListener("claude:export",e=>e.detail.setRows("#card",CARDS.map(c=>({Topic:c.topic,Question:c.q,Answer:c.a,"Memory hook":c.hook,Note:c.why}))));
+addEventListener("claude:export",e=>e.detail.setRows("#card",CARDS.map(c=>({Topic:c.topic,Question:c.q,"Model UPC":c.a,Massachusetts:c.ma||"Same as the model","Memory hook":c.hook,Note:c.why}))));
 render();
 }
 </script>
